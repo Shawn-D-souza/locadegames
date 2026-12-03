@@ -12,9 +12,13 @@ export const spacing = {
   12: BASE_UNIT * 6,
 } as const;
 
-/** Screen widths for layout changes; `max-phone:` styles apply on screens narrower than a normal phone (small phones). */
+/**
+ * Screen widths for layout changes; `max-phone:` styles apply on screens narrower than a normal phone (small phones),
+ * `laptop:` ones on laptops and tablets held sideways (the pages made for search spread out in columns there).
+ */
 export const breakpoints = {
   phone: 380,
+  laptop: 900,
 } as const;
 
 /** Screen heights for layout changes; `sideways:` styles apply in landscape no taller than this: a phone held sideways (not a laptop or tablet). */
@@ -64,6 +68,11 @@ export const layout = {
   qrReserve: 232,
   /** Widest the content column gets. */
   content: 560,
+  /** Widest a page made for search gets on a laptop, and its game art beside the heading there. */
+  page: 1120,
+  heroArt: 320,
+  /** A comfortable line of reading text, for paragraphs that would otherwise run across a laptop's whole page. */
+  reading: 720,
   /** A game's tile art photographed for the pages made for search (`npm run search-art`, at 2× this). */
   artImage: 192,
   /** Widest it gets for a board of small boards beside the seat cards (landscape: laptops, tablets). */

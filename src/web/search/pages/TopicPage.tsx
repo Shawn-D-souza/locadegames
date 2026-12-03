@@ -25,10 +25,12 @@ export function TopicPage({ copy }: { copy: TopicPageCopy }) {
         </ContentCard>
       ))}
       <SectionCard label={SEARCH_TEXT.questions}>
-        <FaqList faq={copy.faq} />
+        <FaqList faq={copy.faq} wide />
       </SectionCard>
-      <PlayLink />
-      <AllGamesLink />
+      <div className="flex w-full flex-col gap-6 laptop:flex-row laptop:justify-center">
+        <PlayLink />
+        <AllGamesLink />
+      </div>
     </>
   );
 }
