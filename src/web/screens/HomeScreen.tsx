@@ -3,6 +3,7 @@ import { FORMATTED_CODE_LENGTH, formatRoomCode, isValidRoomCode, normalizeRoomCo
 import { sanitizePlayerName } from "../../shared/rooms/playerName";
 import { ROOM_CONFIG } from "../../shared/rooms/config";
 import { Divider } from "../components/Divider";
+import { GamesPageLink } from "../components/GamesPageLink";
 import { NameField } from "../components/NameField";
 import { PillButton } from "../components/PillButton";
 import { ScreenLayout } from "../components/ScreenLayout";
@@ -17,7 +18,7 @@ interface HomeScreenProps {
   onJoin(name: string, code: string): void;
 }
 
-/** Platform home: your name, then create a room or join one. Games are picked inside the room. */
+/** Platform home: your name, then create a room or join one. Games are picked inside the room; a quiet link at the bottom lists them all. */
 export function HomeScreen({ initialCode, busy, onCreate, onJoin }: HomeScreenProps) {
   const { name, setName, defaultName } = usePlayerName();
   const [code, setCode] = useState(initialCode);
@@ -38,7 +39,7 @@ export function HomeScreen({ initialCode, busy, onCreate, onJoin }: HomeScreenPr
   };
 
   return (
-    <ScreenLayout centered>
+    <ScreenLayout centered footer={<GamesPageLink />}>
       <h1 className="text-center font-display text-display font-black tracking-display uppercase">Locade Games</h1>
 
       <div className="flex w-full flex-col gap-6 rounded-card border-thin border-ink bg-white p-card">
