@@ -7,6 +7,7 @@ import { App } from "./App";
 import { installHaptics } from "./services/hapticPlayer";
 import { installSound } from "./services/soundPlayer";
 import { installStaleBuildReload } from "./services/staleBuildReload";
+import { sendVisitPing } from "./services/visitPing";
 import "./styles/global.css";
 
 /** Dev-only tool pages (`?preview=celebrations`, `?preview=territory`, `?preview=headcrash`, `?preview=haptics`, `?preview=seabattle-sounds`, `?preview=ludo`, `?preview=tiles`); the production build drops this branch and its code entirely. */
@@ -39,5 +40,6 @@ function devPreview(): ReactNode | null {
 installStaleBuildReload();
 installSound();
 installHaptics();
+sendVisitPing();
 // Tool pages skip StrictMode: its double effects would double every sound, and they're there to judge those.
 createRoot(document.getElementById("root")!).render(devPreview() ?? (<StrictMode><App /></StrictMode>));
