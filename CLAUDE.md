@@ -14,7 +14,11 @@ A platform of online multiplayer mini-games: real-time action games (2D now, may
 4. **Online setup goes to the owner.** When something needs setting up online (accounts, dashboards, settings, deploys), give the owner clear step-by-step instructions instead of assuming it's done.
 5. **Run `npm run check` once a piece of work is finished** (typecheck + lint + build in one go), not after every code change, and fix what it finds before reporting done. Don't run `typecheck`, `lint` or `build` separately.
 6. **No attribution lines in commits or PRs** (owner decision): no `Co-Authored-By`, `Claude-Session` or "Generated with" lines.
-7. **The owner approves every decision** (owner decision): rules, what happens when time runs out, draws, looks, sounds, wording, where things go. Ask before building it, never decide alone and report it afterwards. Review work with the owner one part at a time.
+7. **The owner approves every decision** (owner decision): rules, what happens when time runs out, draws, looks, sounds, wording, where things go. Nothing is settled until the owner says yes; until then it's a suggestion. How a new game (or any big piece of work) goes:
+   1. **Before building,** ask only about the big things: the name, the rules, draws, what happens when time runs out.
+   2. **Build a first version** to look at and try, and list everything in it that was picked without asking, so nothing is hidden.
+   3. **Review it one part at a time** (board, pieces, buttons, sounds, haptics, ending, every screen size, watching, tile, wording, search page): show the part, with options to try in the game where that helps, a recommendation and one question; move on only after a yes.
+   4. **Commit and push only once every part is approved** and the owner says so.
 
 ---
 
