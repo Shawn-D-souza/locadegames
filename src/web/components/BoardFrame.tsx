@@ -35,6 +35,9 @@ const SPACING_CLASSES = {
   rack: { frame: "w-full gap-1 rounded-card bg-white p-2 pb-6", line: "inset-x-2 top-2 bottom-6" },
   // Checkers' 8×8 squares: touching one another and the outline, the corner squares rounded with it (like a flush board).
   checker: { frame: "w-full rounded-small-board bg-white", line: "inset-0" },
+  // Run or Block's 9×9 squares: each has half a gap round it, so the board adds the other half at its edge (a share of
+  // its width, like the gaps) and the gap is the same everywhere.
+  walls: { frame: "w-full rounded-small-board bg-white p-[0.67%]", line: "inset-[0.67%]" },
   // Sea Battle's 8×8 waters: tiles floating a little apart on the water, its corners round the tiles'.
   sea: {
     frame: "w-full gap-(--sea-tile-gap) rounded-[calc(var(--sea-tile-radius)+var(--sea-tile-gap))] bg-sea p-(--sea-tile-gap)",
@@ -56,6 +59,8 @@ interface BoardFrameProps {
   /** Set once the match is over: a win fills the board with the winner's color and the result tag sits on its edge. */
   ending: BoardEnding | null;
   countUp: boolean;
+  /** The game shows the result itself, beside the board (Run or Block). */
+  hideTag?: boolean;
   /** When the result tag lands, in ms after the match ended (for the count-up). */
   tagLandsAtMs: number;
   ref?: Ref<HTMLDivElement>;
@@ -67,7 +72,7 @@ interface BoardFrameProps {
  * the screen moves: the last move lands with a thump and a short freeze, then a win draws its line and the board fills
  * with the winner's color; a draw shakes. The result tag sits on its bottom edge.
  */
-export function BoardFrame({ label = "Board", size, rows = size, spacing, winningLine, isDraw, ending, countUp, tagLandsAtMs, ref, children }: BoardFrameProps) {
+export function BoardFrame({ label = "Board", size, rows = size, spacing, winningLine, isDraw, ending, countUp, hideTag = false, tagLandsAtMs, ref, children }: BoardFrameProps) {
   const winnerId = ending?.winnerId ?? null;
   return (
     <div
@@ -83,7 +88,7 @@ export function BoardFrame({ label = "Board", size, rows = size, spacing, winnin
     >
       {children}
       {winningLine && <WinLine cells={winningLine} size={size} rows={rows} className={SPACING_CLASSES[spacing].line} />}
-      {ending && (
+      {ending && !hideTag && (
         <ResultTag
           tone={ending.tone}
           label={ending.label}

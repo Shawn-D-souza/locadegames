@@ -10,6 +10,7 @@ import { LudoArt } from "./ludo/LudoArt";
 import { MemoryArt } from "./memory/MemoryArt";
 import { CarromArt } from "./carrom/CarromArt";
 import { PoolArt } from "./pool/PoolArt";
+import { RunOrBlockArt } from "./runorblock/RunOrBlockArt";
 import { SeaBattleArt } from "./seabattle/SeaBattleArt";
 import { SnakesLaddersArt } from "./snakesladders/SnakesLaddersArt";
 import { TerritoryArt } from "./territory/TerritoryArt";
@@ -28,6 +29,7 @@ export const GAME_LOOKS: Record<GameId, GameLook> = {
   fourinarow: { Art: FourInARowArt },
   checkers: { Art: CheckersArt },
   chess: { Art: ChessArt },
+  runorblock: { Art: RunOrBlockArt },
   seabattle: { Art: SeaBattleArt },
   headcrash: { Art: HeadCrashArt },
   territory: { Art: TerritoryArt },

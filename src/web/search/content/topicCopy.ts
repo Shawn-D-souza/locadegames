@@ -99,7 +99,7 @@ export const TOPIC_COPY = {
         paragraphs: [
           "The classics, made for two phones: your own view of the board, your own timer, and no passing a phone back and forth.",
         ],
-        games: ["chess", "checkers", "fourinarow", "seabattle", "tictactoe", "ultimate", "headcrash"],
+        games: ["chess", "checkers", "runorblock", "fourinarow", "seabattle", "tictactoe", "ultimate", "headcrash"],
       },
       {
         heading: "Games that also work for two (or more)",
@@ -140,7 +140,7 @@ export const TOPIC_COPY = {
     heading: "Online games with a room code",
     intro: [
       "A room code is the easiest way to get friends into the same game: one person makes a private room, everyone else types its code, and you're together.",
-      "On Locade, a room holds up to 8 friends and 15 games. Play one, come back to the room, pick another, without anyone having to join again.",
+      "On Locade, a room holds up to 8 friends and 16 games. Play one, come back to the room, pick another, without anyone having to join again.",
     ],
     sections: [
       {
@@ -151,7 +151,7 @@ export const TOPIC_COPY = {
         ],
       },
       {
-        heading: "Up to 8 friends, 15 games",
+        heading: "Up to 8 friends, 16 games",
         paragraphs: [
           "In the room, the host picks a game and it starts for everyone. Others can suggest a game by tapping it. Some games put everyone on one board; the 1 v 1 games turn into a quick tournament.",
         ],

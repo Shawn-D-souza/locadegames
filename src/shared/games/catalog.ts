@@ -8,6 +8,7 @@ import { HEADCRASH_CONFIG } from "./headcrash/config";
 import { LUDO_CONFIG } from "./ludo/config";
 import { MEMORY_CONFIG } from "./memory/config";
 import { POOL_CONFIG } from "./pool/config";
+import { RUNORBLOCK_CONFIG } from "./runorblock/config";
 import { SEABATTLE_CONFIG } from "./seabattle/config";
 import { SNAKESLADDERS_CONFIG } from "./snakesladders/config";
 import { TERRITORY_CONFIG } from "./territory/config";
@@ -59,6 +60,14 @@ export const GAMES = [
     minPlayers: DOTSCLASH_CONFIG.minPlayers,
     format: "party",
     turnTimeMs: DOTSCLASH_CONFIG.turnTimeMs,
+  },
+  {
+    id: "runorblock",
+    name: "Run or Block",
+    minPlayers: 2,
+    format: "tournament",
+    play: "turns",
+    turnTimeMs: RUNORBLOCK_CONFIG.turnTimeMs,
   },
   {
     id: "fourinarow",

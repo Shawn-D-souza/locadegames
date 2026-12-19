@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import { useState } from "react";
 import { IconButton } from "./IconButton";
 import { SettingsModal } from "./SettingsModal";
@@ -7,13 +8,15 @@ interface HeaderProps {
   title?: string;
   onBack?: () => void;
   backLabel?: string;
+  /** In the screen's corners however wide it is, over the screen instead of above it, so nothing moves when it goes (watching Run or Block). */
+  corners?: boolean;
 }
 
 /** Back button, screen title and the settings gear, sitting on the dotted background. */
-export function Header({ title, onBack, backLabel = "Back" }: HeaderProps) {
+export function Header({ title, onBack, backLabel = "Back", corners = false }: HeaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   return (
-    <header className="mx-auto flex w-full max-w-content items-center gap-2 px-gutter pt-4">
+    <header className={clsx("flex w-full items-center gap-2 px-gutter pt-4", corners ? "fixed inset-x-0 top-0 z-raised" : "mx-auto max-w-content")}>
       {/* Without a back button an empty slot keeps the title centered. */}
       {onBack ? <IconButton icon="back" label={backLabel} onClick={onBack} /> : <span className="w-icon-button shrink-0" />}
       {title ? (

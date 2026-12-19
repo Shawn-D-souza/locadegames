@@ -24,6 +24,8 @@ export const breakpoints = {
 /** Screen heights for layout changes; `sideways:` styles apply in landscape no taller than this: a phone held sideways (not a laptop or tablet). */
 export const screenHeights = {
   sideways: 540,
+  /** `short:`, held upright: a small phone, or one whose browser bars take much of the height (a phone held sideways counts too). */
+  short: 650,
 } as const;
 
 /**
@@ -96,6 +98,17 @@ export const layout = {
   seaSide: 200,
   /** Placing on a laptop or tablet: that column is wider, for the dock's two roomy rows. */
   seaSidePlacing: 320,
+  /**
+   * Run or Block (`run-board` in utilities.css): what the screen's height leaves for the board and its tray in portrait
+   * (less the corner ✕, the cards and the margins), the same on a short screen (slimmer cards), and for the board alone in
+   * landscape; how wide the board gets in portrait on a tablet; and the columns beside it in landscape (cards, tray).
+   */
+  runReserve: 270,
+  runReserveShort: 226,
+  runReserveWide: 56,
+  runBoardPortrait: 640,
+  runSideMin: 120,
+  runSideMax: 240,
   /** Dots Clash in portrait: the board also fits the screen's height, less this (the players' row and the turn banner above it, the corner ✕ and margins). */
   partyReserve: 270,
   /** Snakes & Ladders in portrait: the board fits the screen's height, less this (the players' row above it, the die and the turn bar under it, the corner ✕ and margins). */

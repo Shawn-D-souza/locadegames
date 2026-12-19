@@ -10,7 +10,7 @@ import { installStaleBuildReload } from "./services/staleBuildReload";
 import { sendVisitPing } from "./services/visitPing";
 import "./styles/global.css";
 
-/** Dev-only tool pages (`?preview=celebrations`, `?preview=territory`, `?preview=headcrash`, `?preview=haptics`, `?preview=seabattle-sounds`, `?preview=ludo`, `?preview=tiles`); the production build drops this branch and its code entirely. */
+/** Dev-only tool pages (`?preview=celebrations`, `?preview=territory`, `?preview=headcrash`, `?preview=haptics`, `?preview=seabattle-sounds`, `?preview=ludo`, `?preview=tiles`, `?preview=runorblock-ending`); the production build drops this branch and its code entirely. */
 function devPreview(): ReactNode | null {
   if (!import.meta.env.DEV) return null;
   const page = new URLSearchParams(window.location.search).get("preview");
@@ -29,7 +29,9 @@ function devPreview(): ReactNode | null {
                 ? lazy(() => import("./preview/LudoPreview").then((m) => ({ default: m.LudoPreview })))
                 : page === "tiles"
                   ? lazy(() => import("./preview/TilesPreview").then((m) => ({ default: m.TilesPreview })))
-                  : null;
+                  : page === "runorblock-ending"
+                    ? lazy(() => import("./preview/RunOrBlockEndingPreview").then((m) => ({ default: m.RunOrBlockEndingPreview })))
+                    : null;
   return Preview ? (
     <Suspense>
       <Preview />

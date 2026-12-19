@@ -79,6 +79,43 @@ export const GAME_COPY: Record<GameId, GamePageCopy> = {
     related: ["chess", "fourinarow", "seabattle"],
   },
 
+  runorblock: {
+    slug: "run-or-block",
+    title: "Run or Block – Free Wall Strategy Game With Friends | Locade",
+    description:
+      "Race your pawn across the board, or place a wall in your friend's way. A quick two-player strategy game on your phones. Free, no app, no sign-up.",
+    heading: "Run or Block: play online with friends",
+    intro: [
+      "Two pawns, one board, and a choice every turn: run a step closer to the other side, or block your friend with a wall. First one across wins.",
+      "It takes a minute to learn and a lot longer to master. Make a room, share the code, and play in the browser, each on your own phone.",
+    ],
+    rules: [
+      "A 9 × 9 board. Your pawn (the ball in your color) starts in the middle of your side, your friend's in the middle of theirs.",
+      "Each turn, do one thing: run one square forward, back or sideways, or place one of your 10 walls.",
+      "A wall is two squares long and goes in the gaps between squares. Walls can't overlap or cross, and they stay for the whole game.",
+      "You can never close a player's last way across: there must always be a path.",
+      "Next to the other pawn, you can jump over it. If a wall or the edge is right behind it, you step to its side instead.",
+      "The first pawn to reach any square on the far side wins.",
+      "The same position five times is a draw.",
+      "30 seconds a turn. If time runs out, your pawn runs one step along its shortest way.",
+    ],
+    faq: [
+      {
+        question: "How do I play Run or Block with a friend?",
+        answer: "Tap CREATE ROOM on Locade, send your friend the code or link, then tap Run or Block. Each of you plays on your own phone.",
+      },
+      {
+        question: "Can I trap the other player completely?",
+        answer: "No. You can send them the long way round, but a wall that closes their last way across can't be placed.",
+      },
+      {
+        question: "What happens when I run out of walls?",
+        answer: "You keep running. Each player has 10 walls for the whole game, so when to spend them is half the strategy.",
+      },
+    ],
+    related: ["checkers", "chess", "fourinarow"],
+  },
+
   fourinarow: {
     slug: "4-in-a-row",
     title: "4 in a Row Online With Friends – Free, No App | Locade",

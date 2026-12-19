@@ -9,7 +9,11 @@ import { Icon } from "./Icon";
 /** win: your win (stamps in, tilted, trophy) · lose: quiet · draw / watch: neutral. */
 export type ResultTone = "win" | "lose" | "draw" | "watch";
 
+/** edge: on the board's bottom edge. bar: straight, filling the place it's given (Run or Block: where its tray was), stacked in landscape's narrow column. */
+export type ResultPlace = "edge" | "bar";
+
 interface ResultTagProps {
+  place?: ResultPlace;
   tone: ResultTone;
   label: string;
   /** Tournament points this result earned you; null hides them. */
@@ -29,6 +33,12 @@ const asPoints = (value: number) => `+${value}`;
  * Your win: in your color with an ink lip, slightly tilted like a stamp. Your loss: a quiet white pill that slides up.
  * A draw needs no win line, so it comes in with the board's shake.
  */
+const BAR_TONE_CLASSES: Record<ResultTone, string> = {
+  win: "animate-stamp bg-player text-player-text",
+  lose: "animate-stamp bg-white text-ink",
+  draw: "animate-stamp-draw bg-ink text-white",
+  watch: "animate-stamp bg-ink text-white",
+};
 const TONE_CLASSES: Record<ResultTone, string> = {
   win: "animate-stamp rotate-(--transform-stamp-tilt) bg-player text-player-text shadow-lip-medium",
   lose: "animate-slide-up bg-white text-ink",
@@ -37,7 +47,7 @@ const TONE_CLASSES: Record<ResultTone, string> = {
 };
 
 /** How a match ended, on a pill that sits on the board's bottom edge, so nothing on the screen moves. */
-export function ResultTag({ tone, label, points, detail, countUp = false, landsAtMs = 0, format = asPoints }: ResultTagProps) {
+export function ResultTag({ place = "edge", tone, label, points, detail, countUp = false, landsAtMs = 0, format = asPoints }: ResultTagProps) {
   const shown = useCountUp(points ?? 0, landsAtMs + POINTS_WAIT_MS[tone], durations.countUp, countUp && points !== null);
   // Each tick climbs the scale; a fast count (a land share) just rolls, the sound's cooldown thins it out.
   useEffect(() => {
@@ -46,11 +56,19 @@ export function ResultTag({ tone, label, points, detail, countUp = false, landsA
   return (
     // Straddles the board's bottom edge like the section labels sit on their cards.
     <div
-      className={clsx(
-        "absolute bottom-0 left-1/2 flex max-w-[calc(100%-var(--space-8))] -translate-x-1/2 translate-y-1/2 items-center gap-3",
-        "rounded-pill border-thin border-ink px-6 py-2 whitespace-nowrap",
-        TONE_CLASSES[tone],
-      )}
+      className={
+        place === "bar"
+          ? clsx(
+              "flex w-full items-center justify-center gap-3 rounded-control border-thin border-ink p-3  text-center",
+              "landscape:flex-col landscape:py-6 landscape:short:gap-1 landscape:short:py-3",
+              BAR_TONE_CLASSES[tone],
+            )
+          : clsx(
+              "absolute bottom-0 left-1/2 flex max-w-[calc(100%-var(--space-8))] -translate-x-1/2 translate-y-1/2 items-center gap-3",
+              "rounded-pill border-thin border-ink px-6 py-2 whitespace-nowrap",
+              TONE_CLASSES[tone],
+            )
+      }
       role="status"
     >
       {tone === "win" && <Icon name="trophy" className="size-(--type-title-size) flex-none fill-waiting text-ink" />}

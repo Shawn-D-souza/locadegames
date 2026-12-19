@@ -59,6 +59,12 @@ const LAYOUT_CLASSES: Record<MatchLayout, { column: string; side: string; cards:
     cards: "grid-cols-2 landscape:grid-cols-1",
     board: "landscape:w-[min(var(--layout-board-wide),calc(100dvh-var(--layout-board-reserve)))] landscape:min-w-0 landscape:flex-initial",
   },
+  boardAndTray: {
+    column: "max-w-run-board-portrait flex-col run-board landscape:max-w-none landscape:flex-row landscape:items-center landscape:justify-center",
+    side: "landscape:w-(--run-side) landscape:flex-none",
+    cards: "grid-cols-2 landscape:grid-cols-1",
+    board: "landscape:flex-none",
+  },
   // Two boards (Sea Battle): the slim chips in a row on top, the boards under them sizing themselves to the screen.
   // Two boards: the chips on top, the boards centered in the height left (owner: room to breathe, not packed at the top).
   twoBoards: { column: "max-w-board-large flex-1 flex-col landscape:max-w-content-wide", side: "", cards: "grid-cols-2", board: "flex flex-1 flex-col justify-center" },
@@ -185,6 +191,7 @@ export function MatchScreen({ look, room, tournament, match, myId, clockOffsetMs
         active={active}
         countdown={live && active ? countdown : null}
         clock={clockOf(seat)}
+        stock={look.stock && { count: look.stock.count(match.game, seat), view: <look.stock.View game={match.game} seat={seat} /> }}
         celebrate={ending === "win" && id === myId}
         defeated={ending === "lose" && id === myId}
         pieceMotion={pieceMotion(id)}
@@ -194,21 +201,30 @@ export function MatchScreen({ look, room, tournament, match, myId, clockOffsetMs
 
   // Watching someone else's live match: back + settings on top, a WATCHING LIVE badge over the cards, BACK TO SCORES at the bottom.
   const watchingLive = looksLive && watching && onBack;
-  const footer = watchingLive ? (
-      <PillButton fullWidth variant="deep" onClick={onBack}>
-        BACK TO SCORES
-      </PillButton>
-    ) : undefined;
+  const toScores = watchingLive ? (
+    <PillButton fullWidth variant="deep" onClick={onBack}>
+      BACK TO SCORES
+    </PillButton>
+  ) : undefined;
+  const liveBadge = (
+    <Badge tone="ink" className="self-center">
+      <span className="size-2 animate-live rounded-pill bg-coral" />
+      WATCHING LIVE
+    </Badge>
+  );
+  // A board with a tray: a watcher's buttons and badge take the places a player's have (the corners, the tray), so it
+  // fits the same screens and nothing moves when they go at the end.
+  const inPlace = look.layout === "boardAndTray";
 
   return (
     // A draw has no color: the plain dot grid says nobody won.
     // Slim chips start at the top, beside the corner ✕, so a tall board gets the screen's height.
     <ScreenLayout
       centered={look.cards === "full"}
-      header={watchingLive ? <Header onBack={onBack} backLabel="Back to scores" /> : undefined}
-      footer={footer}
+      header={watchingLive ? <Header onBack={onBack} backLabel="Back to scores" corners={inPlace} /> : undefined}
+      footer={inPlace ? undefined : toScores}
       wash={(drawn && !looksLive) || (looksLive && turnId === null) ? undefined : playerStyle(looksLive ? turnId! : match.winner!)}
-      wide={look.layout !== "board"}
+      wide={inPlace ? "full" : look.layout !== "board"}
       onTap={!looksLive ? onContinue : undefined}
     >
       {ending === "win" && (
@@ -231,16 +247,12 @@ export function MatchScreen({ look, room, tournament, match, myId, clockOffsetMs
         className={clsx(
           "isolate flex w-full items-stretch gap-4",
           layout.column,
-          !watching && look.cards === "full" && "portrait:pt-[calc(var(--layout-icon-button)+var(--space-1))]",
+          (!watching || inPlace) && look.cards === "full" && "portrait:pt-[calc(var(--layout-icon-button)+var(--space-1))]",
         )}
       >
         <div className={clsx("flex flex-col items-stretch gap-4", layout.side)}>
-          {watchingLive && (
-            <Badge tone="ink" className="self-center">
-              <span className="size-2 animate-live rounded-pill bg-coral" />
-              WATCHING LIVE
-            </Badge>
-          )}
+          {watchingLive && !inPlace && liveBadge}
+          {watchingLive && inPlace && <div className="fixed top-4 left-1/2 flex h-icon-button -translate-x-1/2 items-center landscape:hidden">{liveBadge}</div>}
           {/* Slim chips share the top row with the corner ✕ (players), so the board gets the height. */}
           <div className={clsx("grid gap-3", layout.cards, look.cards === "slim" && !watching && "pl-[calc(var(--layout-icon-button)+var(--space-2))]")}>
             {card(leftSeat)}
@@ -264,6 +276,14 @@ export function MatchScreen({ look, room, tournament, match, myId, clockOffsetMs
             ending={boardEnding}
             tagLandsAtMs={CELEBRATION_TIMING.celebrateAt}
             onPlay={(move) => send({ type: "move", move })}
+            watcherSlot={
+              inPlace && watchingLive ? (
+                <div className="flex w-full flex-col items-stretch gap-3">
+                  <div className="self-center portrait:hidden">{liveBadge}</div>
+                  {toScores}
+                </div>
+              ) : undefined
+            }
             onShownToMove={showToMove}
             onLastMoveShown={lastMoveShown}
           />

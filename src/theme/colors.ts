@@ -59,6 +59,9 @@ export const colors = {
   checkerTrail: "#BDB6E8",
   /** Chess: the square of a king in check, a pale coral (warm, so it can't be taken for the board's pale indigo). */
   chessCheck: "#F7BDBD",
+  /** Run or Block: the squares (a faint indigo, never a player's color; the gaps between them, where walls go, are white), and a wall that can't go there. */
+  runSquare: "#E4E1F6",
+  wallRefused: "#8A94A6",
   /** Dots Clash: the faint edge of an empty tile, so white tiles read on the plain page (owner direction: just a little). */
   tileEdge: "#C9C6E6",
 

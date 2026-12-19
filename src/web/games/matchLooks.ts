@@ -14,6 +14,7 @@ const LOADERS: Record<TurnGameId, () => Promise<AnyLook>> = {
   seabattle: () => import("./seabattle/look").then((m) => anyState(m.SEABATTLE_LOOK)),
   fourinarow: () => import("./fourinarow/look").then((m) => anyState(m.FOURINAROW_LOOK)),
   checkers: () => import("./checkers/look").then((m) => anyState(m.CHECKERS_LOOK)),
+  runorblock: () => import("./runorblock/look").then((m) => anyState(m.RUNORBLOCK_LOOK)),
   chess: () => import("./chess/look").then((m) => anyState(m.CHESS_LOOK)),
 };
 

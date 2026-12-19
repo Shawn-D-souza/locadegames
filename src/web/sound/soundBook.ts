@@ -10,6 +10,7 @@ import { FOURINAROW_SOUNDS } from "../games/fourinarow/sounds";
 import { HEADCRASH_SOUNDS } from "../games/headcrash/sounds";
 import { LUDO_SOUNDS } from "../games/ludo/sounds";
 import { POOL_SOUNDS } from "../games/pool/sounds";
+import { RUNORBLOCK_SOUNDS } from "../games/runorblock/sounds";
 import { SEABATTLE_SOUNDS } from "../games/seabattle/sounds";
 import { SNAKESLADDERS_SOUNDS } from "../games/snakesladders/sounds";
 import { TERRITORY_SOUNDS } from "../games/territory/sounds";
@@ -31,6 +32,7 @@ export const GAME_SOUNDS = {
   fourinarow: FOURINAROW_SOUNDS,
   checkers: CHECKERS_SOUNDS,
   chess: CHESS_SOUNDS,
+  runorblock: RUNORBLOCK_SOUNDS,
   seabattle: SEABATTLE_SOUNDS,
   headcrash: HEADCRASH_SOUNDS,
   territory: TERRITORY_SOUNDS,
@@ -58,6 +60,7 @@ export const SOUNDS = {
   ...FOURINAROW_SOUNDS,
   ...CHECKERS_SOUNDS,
   ...CHESS_SOUNDS,
+  ...RUNORBLOCK_SOUNDS,
   ...SEABATTLE_SOUNDS,
   ...HEADCRASH_SOUNDS,
   ...TERRITORY_SOUNDS,

@@ -54,6 +54,8 @@ export const opacity = {
   pullBand: 0.4,
   /** 4 in a Row: the ring pressed into the second player's discs, in their dark color (owner decision: subtle, only there to tell the discs apart without color). */
   discRing: 0.7,
+  /** Run or Block: where the wall you're holding would go. */
+  wallLanding: 0.4,
   /** 4 in a Row: your disc's ghost in the hole it will land in while you aim. */
   discGhost: 0.35,
   /** Checkers: the dot on a square your picked piece can move to. */

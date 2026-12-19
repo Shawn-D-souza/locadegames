@@ -17,6 +17,11 @@ interface SeatCardProps {
   countdown?: number | null;
   /** This player's clock, in a game that keeps one for each player (Chess): shown always in the timer row, coral once it's urgent. */
   clock?: { text: string; urgent: boolean };
+  /**
+   * What this player has left to use (Run or Block's walls): its picture under the name with the number beside
+   * it, and the last seconds in the card's corner. On a short screen the card is slimmer, the piece small beside the name.
+   */
+  stock?: { count: number; view: ReactNode };
   /** On the winner's own phone: a crown drops on, the card bounces and stays a little bigger. */
   celebrate?: boolean;
   /** On the loser's own phone: a small sad shake, then the card fades a little. */
@@ -38,15 +43,27 @@ const PILL_CLASSES = "rounded-pill bg-ink px-2 py-1 text-badge tracking-badge te
  * One side of a match: piece (or avatar), name, YOU / AWAY tab on the top edge. Lit means "their turn" (or "winner"),
  * so no extra words. Not tappable, so no lip.
  */
-export function SeatCard({ player, piece, isYou, active, countdown, clock, celebrate, defeated, pieceMotion = null }: SeatCardProps) {
+export function SeatCard({ player, piece, isYou, active, countdown, clock, stock, celebrate, defeated, pieceMotion = null }: SeatCardProps) {
   const tab = !player.connected ? "AWAY" : isYou ? "YOU" : null;
+  // Cards in line with the board they share an edge with (owner decision, Run or Block): the winner's keeps its size, its crown straight.
+  const straight = stock !== undefined;
+  const face =
+    piece === undefined ? (
+        <Avatar name={player.name} colorIndex={player.id} />
+      ) : (
+        // The piece on a white disc, so it reads on every player color.
+        <span className={clsx("inline-flex rounded-pill border-thin border-ink bg-white", stock === undefined ? "size-mark-badge p-1" : "size-mark-badge p-1 short:size-6 short:p-0", pieceMotion && PIECE_MOTION_CLASSES[pieceMotion])}>
+          {piece}
+        </span>
+      );
   return (
     <div
       className={clsx(
         "relative flex min-w-0 flex-col items-center gap-2 rounded-control border-thin border-ink px-3 pt-4 pb-3",
         "transition-colors duration-normal ease-out",
         active ? "bg-player text-player-text" : "bg-white text-ink",
-        celebrate && "animate-card-win",
+        celebrate && !straight && "animate-card-win",
+        stock !== undefined && "short:flex-row short:flex-wrap short:gap-1 short:px-2 short:pt-3 short:pb-2",
         defeated && "animate-card-lose",
         !player.connected && "opacity-disconnected",
       )}
@@ -57,18 +74,27 @@ export function SeatCard({ player, piece, isYou, active, countdown, clock, celeb
       {celebrate && (
         <Icon
           name="crown"
-          className="absolute top-0 left-0 size-mark-badge translate-x-[-30%] -translate-y-1/2 rotate-(--transform-badge-tilt) animate-crown fill-waiting stroke-ink"
+          className={clsx("absolute size-mark-badge animate-crown fill-waiting stroke-ink", straight ? "top-2 left-2 short:top-0 short:-translate-y-1/2" : "top-0 left-0 translate-x-[-30%] -translate-y-1/2 rotate-(--transform-badge-tilt)")}
         />
       )}
-      {piece === undefined ? (
-        <Avatar name={player.name} colorIndex={player.id} />
-      ) : (
-        // The piece on a white disc, so it reads on every player color.
-        <span className={clsx("inline-flex size-mark-badge rounded-pill border-thin border-ink bg-white p-1", pieceMotion && PIECE_MOTION_CLASSES[pieceMotion])}>
-          {piece}
+      {face}
+      <span className={clsx("max-w-full text-center", stock === undefined ? "line-clamp-2 wrap-break-word" : "truncate text-caption short:min-w-0 short:flex-1 short:text-left")}>
+        {player.name}
+      </span>
+      {stock !== undefined && (
+        <span className="flex w-full items-center justify-center gap-2">
+          <span className="w-3/4">{stock.view}</span>
+          {/* Read out with the picture. */}
+          <span className="font-display text-button tabular-nums" aria-hidden="true">
+            {stock.count}
+          </span>
         </span>
       )}
-      <span className="line-clamp-2 max-w-full text-center wrap-break-word">{player.name}</span>
+      {stock !== undefined && countdown != null && (
+        <span className={clsx(PILL_CLASSES, "absolute top-2 right-2 border-thin border-ink short:top-0 short:-translate-y-1/2")} role="timer" aria-label={`${countdown} seconds left`}>
+          {countdown}
+        </span>
+      )}
       {/* A player's clock: always there, in the games' number font; coral and blinking once it's nearly out. */}
       {clock ? (
         <span
@@ -80,7 +106,7 @@ export function SeatCard({ player, piece, isYou, active, countdown, clock, celeb
         </span>
       ) : (
         // Always there in a match (hidden until the last seconds), so the card never jumps when it appears.
-        countdown !== undefined && (
+        countdown !== undefined && stock === undefined && (
         <span
           className={clsx(PILL_CLASSES, "border-thin border-ink", countdown === null && "invisible")}
           role={countdown === null ? undefined : "timer"}

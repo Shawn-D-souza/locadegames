@@ -1,4 +1,4 @@
-import type { ComponentType, Ref } from "react";
+import type { ComponentType, ReactNode, Ref } from "react";
 import type { GameState } from "../../shared/games/registry";
 import type { Seat } from "../../shared/games/types";
 import type { BoardEnding } from "../components/BoardFrame";
@@ -24,6 +24,8 @@ export interface MatchBoardProps<State> {
   ending: BoardEnding | null;
   /** When the result tag lands, in ms after the match ended (its points count up then). */
   tagLandsAtMs: number;
+  /** Watching a live match, on a screen whose board keeps a place for your pieces (`boardAndTray`): what goes there instead (the way back to the scores). */
+  watcherSlot?: ReactNode;
   /** The board element; its first children are the squares a win line runs through (the sparks find them there). */
   ref?: Ref<HTMLDivElement>;
   /** A move as the game reads it (a cell for most games; Sea Battle also sends a whole fleet). */
@@ -42,9 +44,9 @@ export interface MatchBoardProps<State> {
 
 /**
  * How wide the match screen's column gets: tic-tac-toe's board, a board of small boards (wider, and beside the seat
- * cards in landscape), or two boards (Sea Battle: the waters being fired at big, the other small beside them).
+ * cards in landscape), a board that sizes itself with a tray of pieces under it (beside it in landscape: Run or Block), or two boards (Sea Battle: the waters being fired at big, the other small beside them).
  */
-export type MatchLayout = "board" | "largeBoard" | "twoBoards";
+export type MatchLayout = "board" | "largeBoard" | "boardAndTray" | "twoBoards";
 
 /** A turn-based game's look and sound on the match screen. Each game adds a loader for one to `matchLooks.ts`. */
 export interface MatchLook<State extends GameState> {
@@ -80,6 +82,8 @@ export interface MatchLook<State extends GameState> {
    * cards show them always, the mover's running down.
    */
   clocks?(game: State): readonly [number, number];
+  /** What each player has left to use, on their card under the name: a picture of it, and the number beside it (Run or Block's walls). */
+  stock?: { View: ComponentType<{ game: State; seat: Seat }>; count(game: State, seat: Seat): number };
   /** Why the match ended, when the game says more than who won ("Checkmate", "Stalemate"): shown under the result. */
   endDetail?(game: State): string | null;
 }

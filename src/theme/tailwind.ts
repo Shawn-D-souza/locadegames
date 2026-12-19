@@ -23,6 +23,11 @@ const addTokens: Parameters<typeof plugin>[0] = ({ addBase, addVariant }) => {
   addBase({ ":root": buildCssVariables() });
   // `sideways:`: a phone held sideways, too short to stack things above a board.
   addVariant("sideways", `@media (orientation: landscape) and (max-height: ${px(screenHeights.sideways)})`);
+  // `short:`: any phone with little height, upright or sideways, where the cards beside a board get slimmer.
+  addVariant(
+    "short",
+    `@media (orientation: portrait) and (max-height: ${px(screenHeights.short)}), (orientation: landscape) and (max-height: ${px(screenHeights.sideways)})`,
+  );
 };
 
 export default plugin(addTokens, {

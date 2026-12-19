@@ -89,3 +89,20 @@
 @utility no-callout {
   -webkit-touch-callout: none;
 }
+
+/*
+ * Run or Block, on its match screen's column: the board's width (`--run-board`) from the room the screen leaves, so the
+ * tray's walls can be drawn at the board's own size. In portrait the tray under it takes another 0.21 of it. In
+ * landscape the cards and the tray stand in equal columns beside it (`--run-side`), so the board is in the middle.
+ */
+@utility run-board {
+  --run-board: min(100vw - 2 * var(--layout-gutter), var(--layout-run-board-portrait), (100dvh - var(--layout-run-reserve)) / 1.21);
+  @variant short {
+    --run-board: min(100vw - 2 * var(--layout-gutter), (100dvh - var(--layout-run-reserve-short)) / 1.21);
+  }
+  @variant landscape {
+    --run-gaps: calc(2 * var(--layout-gutter) + 2 * var(--space-4));
+    --run-board: min(var(--layout-board-wide), 100dvh - var(--layout-run-reserve-wide), 100vw - 2 * max(var(--layout-run-side-min), 16vw) - var(--run-gaps));
+    --run-side: clamp(var(--layout-run-side-min), (100vw - var(--run-board) - var(--run-gaps)) / 2, var(--layout-run-side-max));
+  }
+}
