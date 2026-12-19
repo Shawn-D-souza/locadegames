@@ -58,6 +58,8 @@ export interface MatchLook<State extends GameState> {
    * when it's yours (4 in a Row's ring).
    */
   Piece: ComponentType<{ seat: Seat; viewer: Seat | null; className?: string }> | null;
+  /** Its board keeps an empty row above it (4 in a Row's aiming row): cards beside it line up with the board itself, not with that row too. */
+  rowAbove?: boolean;
   /** Big seat cards, or slim chips in one row beside the corner ✕ (a board that needs the screen's height: Sea Battle). */
   cards: "full" | "slim";
   /** Who must act now: whose turn it is, or both while both act at once (Sea Battle's placing); none once over. Their cards are lit. */

@@ -22,6 +22,8 @@ interface SeatCardProps {
    * it, and the last seconds in the card's corner. On a short screen the card is slimmer, the piece small beside the name.
    */
   stock?: { count: number; view: ReactNode };
+  /** When the two cards stand one over the other (beside the board): the name stays on one line, a little smaller, so both are the same size. */
+  stacked?: "landscape" | "sideways";
   /** On the winner's own phone: a crown drops on, the card bounces and stays a little bigger. */
   celebrate?: boolean;
   /** On the loser's own phone: a small sad shake, then the card fades a little. */
@@ -36,6 +38,11 @@ const PIECE_MOTION_CLASSES: Record<PieceMotion, string> = {
   shrug: "animate-piece-shrug",
 };
 
+const STACKED_NAME_CLASSES = {
+  landscape: "landscape:block landscape:truncate landscape:text-caption",
+  sideways: "sideways:block sideways:truncate sideways:text-caption",
+};
+
 /** Small ink pill (the YOU / AWAY tab, the countdown). */
 const PILL_CLASSES = "rounded-pill bg-ink px-2 py-1 text-badge tracking-badge text-white";
 
@@ -43,7 +50,7 @@ const PILL_CLASSES = "rounded-pill bg-ink px-2 py-1 text-badge tracking-badge te
  * One side of a match: piece (or avatar), name, YOU / AWAY tab on the top edge. Lit means "their turn" (or "winner"),
  * so no extra words. Not tappable, so no lip.
  */
-export function SeatCard({ player, piece, isYou, active, countdown, clock, stock, celebrate, defeated, pieceMotion = null }: SeatCardProps) {
+export function SeatCard({ player, piece, isYou, active, countdown, clock, stock, stacked, celebrate, defeated, pieceMotion = null }: SeatCardProps) {
   const tab = !player.connected ? "AWAY" : isYou ? "YOU" : null;
   // Cards in line with the board they share an edge with (owner decision, Run or Block): the winner's keeps its size, its crown straight.
   const straight = stock !== undefined;
@@ -78,7 +85,7 @@ export function SeatCard({ player, piece, isYou, active, countdown, clock, stock
         />
       )}
       {face}
-      <span className={clsx("max-w-full text-center", stock === undefined ? "line-clamp-2 wrap-break-word" : "truncate text-caption short:min-w-0 short:flex-1 short:text-left")}>
+      <span className={clsx("max-w-full text-center", stock === undefined ? ["line-clamp-2 wrap-break-word", stacked && STACKED_NAME_CLASSES[stacked]] : "truncate text-caption short:min-w-0 short:flex-1 short:text-left")}>
         {player.name}
       </span>
       {stock !== undefined && (

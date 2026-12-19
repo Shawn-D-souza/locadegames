@@ -33,9 +33,10 @@ export function SeaStage({ layout, landscape, farBig, far, near, strip, children
   const length = Math.floor(landscape ? Math.min(high, room.width / STAGE_LENGTH) : Math.min(room.width, high / STAGE_LENGTH));
   const board = (big: boolean) => clsx("absolute top-0 left-0 w-(--sea-l) origin-top-left", MOVES, big ? "z-raised" : "pointer-events-none");
   return (
-    <div ref={roomRef} className="flex min-h-0 flex-1 items-center justify-center">
+    // The stage sits over its room, never holding it open: the room can shrink (a phone turned sideways) and the stage with it.
+    <div ref={roomRef} className="relative min-h-0 flex-1">
       <div
-        className="relative isolate flex-none"
+        className="absolute top-1/2 left-1/2 isolate -translate-1/2"
         style={{ "--sea-l": `${Math.max(0, length)}px`, width: `calc(var(--sea-l) * ${layout.width})`, height: `calc(var(--sea-l) * ${layout.height})` } as CSSProperties}
       >
         <div className={board(farBig)} style={placed(layout.far)}>

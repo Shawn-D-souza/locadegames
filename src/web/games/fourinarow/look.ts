@@ -13,6 +13,7 @@ export const FOURINAROW_LOOK: MatchLook<FourInARowState> = {
   winningLine: (game) => game.winningLine,
   // Seven columns need more width than tic-tac-toe's three; in landscape it sits beside the cards, sized to the screen's height.
   layout: "largeBoard",
+  rowAbove: true,
   movesPlayed: (game) => game.cells.filter((cell) => cell !== null).length,
   moveSteps: (_previous, game, viewer) => {
     const disc = lastDiscSound(game, viewer);

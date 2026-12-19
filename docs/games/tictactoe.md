@@ -15,6 +15,7 @@ Format: **tournament** (Swiss-style, 1v1 matches; see the tournament rules in [`
 ## Look
 
 - **Board:** white outlined card. Cells are flat pale wells with a 2px ink outline; on your turn the empty cells turn white and get a small lip because you can tap them, and pressing squashes them. Pieces are drawn in the player's color with an ink outline (X for seat 0, O for seat 1, so shape backs up color); the winning line fills with that player's tint.
+- **On a phone held sideways** the cards stack beside the board, sized to the screen's height, so nothing scrolls.
 - **Seat cards** show the player's piece (X or O); the match screen and the "All in" endings (win line, board in the winner's color, marks jumping) are described in DESIGN.md, Match screen.
 - **Tile art:** a small copy of the real board.
 
