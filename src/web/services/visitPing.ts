@@ -1,7 +1,7 @@
 import { CLIENT_CONFIG } from "../config";
 
 /**
- * TEMPORARY: tells the Worker someone opened the app, and the Worker pushes a notification to the owner's phone
+ * TEMPORARY: tells the Worker someone opened the app, and the Worker sends the owner a Telegram message
  * (`src/server/visits/visitPing.ts`). At most once per visitor per day (one Worker request); never in development or
  * automated browsers (playtests, screenshots); never on a device opened once with `?me=1`.
  * Delete this file, its call in `main.tsx` and the Worker's part to remove it.

@@ -19,7 +19,7 @@ export default {
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === ROUTES.createRoom && request.method === "POST") return handleCreateRoom(request, env, cors);
-    if (url.pathname === ROUTES.visit && request.method === "POST") return handleVisit(request, ctx, cors);
+    if (url.pathname === ROUTES.visit && request.method === "POST") return handleVisit(request, env, ctx, cors);
 
     const code = matchRoomSocketPath(url.pathname);
     if (code !== null && request.method === "GET") return handleRoomSocket(request, env, code);
