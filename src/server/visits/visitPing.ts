@@ -1,6 +1,6 @@
 /**
  * TEMPORARY: a Telegram message to the owner (@Locade_bot) when someone opens the app. The page calls `POST /api/visit`
- * at most once per visitor a day (`src/web/services/visitPing.ts`); the Worker sends one short line, so the visitor's
+ * once per visitor a day (`src/web/services/visitPing.ts`); the Worker sends one short line, so the visitor's
  * IP never leaves Cloudflare. Needs the secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`; without them it does nothing.
  * (ntfy.sh was tried first: it refuses posts from websites and from Cloudflare's servers.)
  * Delete this folder, its route in `worker.ts`, the two secrets and the client's file to remove it.

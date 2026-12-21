@@ -1,13 +1,12 @@
 import { CLIENT_CONFIG } from "../config";
 
 /**
- * TEMPORARY: tells the Worker someone opened the app, and the Worker sends the owner a Telegram message
- * (`src/server/visits/visitPing.ts`). At most once per visitor per day (one Worker request); never in development or
- * automated browsers (playtests, screenshots); never on a device opened once with `?me=1`.
+ * TEMPORARY: tells the Worker the app was opened, and the Worker sends the owner a Telegram message
+ * (`src/server/visits/visitPing.ts`). Once per visitor a day (owner decision: a ping per visitor, so refreshes cost
+ * nothing more), one Worker request; never in development or automated browsers (playtests, screenshots).
  * Delete this file, its call in `main.tsx` and the Worker's part to remove it.
  */
 const LAST_PING_KEY = "locade.visitPing.day";
-const ME_KEY = "locade.visitPing.me";
 
 function visitQuery(): string {
   const query = new URLSearchParams();
@@ -20,8 +19,6 @@ function visitQuery(): string {
 export function sendVisitPing(): void {
   if (import.meta.env.DEV || navigator.webdriver) return;
   try {
-    if (new URLSearchParams(window.location.search).get("me") === "1") localStorage.setItem(ME_KEY, "1");
-    if (localStorage.getItem(ME_KEY) === "1") return;
     const today = new Date().toISOString().slice(0, 10);
     if (localStorage.getItem(LAST_PING_KEY) === today) return;
     // A POST with no body is a "simple" request: no preflight, so one Worker request; keepalive lets it finish if the tab closes.
@@ -33,6 +30,6 @@ export function sendVisitPing(): void {
       () => undefined,
     );
   } catch {
-    // Storage blocked or anything else: no ping, never an error for the player.
+    // Anything at all: no ping, never an error for the player.
   }
 }
