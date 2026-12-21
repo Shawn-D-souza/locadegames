@@ -1,6 +1,8 @@
 /** URL routes served by the Worker. */
 export const ROUTES = {
   createRoom: "/api/rooms",
+  /** Temporary: a visit ping to the owner's phone. */
+  visit: "/api/visit",
 } as const;
 
 const ROOM_SOCKET_PATH = /^\/api\/rooms\/([^/]+)\/ws$/;

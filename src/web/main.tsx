@@ -42,6 +42,7 @@ function devPreview(): ReactNode | null {
 installStaleBuildReload();
 installSound();
 installHaptics();
-sendVisitPing();
 // Tool pages skip StrictMode: its double effects would double every sound, and they're there to judge those.
 createRoot(document.getElementById("root")!).render(devPreview() ?? (<StrictMode><App /></StrictMode>));
+// After the app has started, so the temporary visit ping can never hold it up or break it.
+sendVisitPing();
